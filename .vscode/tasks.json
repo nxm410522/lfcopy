@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "cargo build",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["build"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "cargo build (release)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["build", "--release"],
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "打包 EXE 到 dist",
+      "type": "shell",
+      "command": "cargo build --release; New-Item -ItemType Directory -Force dist | Out-Null; Copy-Item target\\release\\lfcopy.exe dist\\LFCopy.exe -Force; Write-Host '已生成 dist\\LFCopy.exe'",
+      "problemMatcher": []
+    },
+    {
+      "label": "cargo run (GUI)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "--release"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "cargo test",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["test"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "自检 (--selftest)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "--release", "--", "--selftest"],
+      "problemMatcher": []
+    },
+    {
+      "label": "cargo clippy",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["clippy", "--all-targets", "--", "-D", "warnings"],
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "截图自检 (--screenshot)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "--release", "--", "--screenshot", "shot.png"],
+      "problemMatcher": []
+    }
+  ]
+}

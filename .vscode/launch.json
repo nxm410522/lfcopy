@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "调试：GUI（默认）",
+      "cargo": {
+        "args": ["build", "--bin=lfcopy"],
+        "filter": { "name": "lfcopy", "kind": "bin" }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "调试：监听 7878 + 自动连接本机",
+      "cargo": {
+        "args": ["build", "--bin=lfcopy"],
+        "filter": { "name": "lfcopy", "kind": "bin" }
+      },
+      "args": ["--listen", "--port", "7878"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "调试：自检（--selftest）",
+      "cargo": {
+        "args": ["build", "--bin=lfcopy"],
+        "filter": { "name": "lfcopy", "kind": "bin" }
+      },
+      "args": ["--selftest"],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

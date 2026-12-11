@@ -1,0 +1,11 @@
+# 构建产物
+/target
+/dist
+
+# 日志与临时输出
+*.log
+*.err
+
+# 自检截图与报告
+/shot*.png
+/lfcopy-report-*.json

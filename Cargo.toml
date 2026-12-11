@@ -1,0 +1,23 @@
+[package]
+name = "lfcopy"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "局域网文件拷贝：4 MiB 分块 + blake3 逐块校验 + 失败重传，带 egui 界面"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.105"
+blake3 = "1.8.9"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+eframe = "0.38.0"
+egui = "0.38.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "net", "io-util", "fs", "macros", "sync", "time"] }
+walkdir = "3.1.0"
+
+# release 产物去掉符号表：体积更小，分发时够用（需要调试符号时用 debug 构建）。
+[profile.release]
+strip = "symbols"
